@@ -6,11 +6,11 @@ import com.google.firebase.Firebase
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.firestore
 
-class FirebaseUserRespositoryImpl(
+class FirebaseUserRepositoryImpl(
     private val firestore: FirebaseFirestore = Firebase.firestore
-): UserRepository {
+) : UserRepository {
 
-    private val usersCollection = firestore.collection("users")
+    private val usersCollection = firestore.collection("USERS")
 
     override fun getUser(
         id: String,
@@ -32,6 +32,26 @@ class FirebaseUserRespositoryImpl(
         usersCollection.document(user.id)
             .set(user)
             .addOnSuccessListener { onSuccess() }
+            .addOnFailureListener { onFailure(it) }
+    }
+
+    override fun loginUser(
+        id: String,
+        password: String,
+        onSuccess: (User) -> Unit,
+        onFailure: (Exception) -> Unit
+    ) {
+
+        usersCollection.document(id.trim()).get()
+            .addOnSuccessListener { snapshot ->
+                val user = snapshot.toObject(User::class.java)?.copy(id = snapshot.id)
+
+                if (user?.password == password) {
+                    onSuccess(user)
+                } else {
+                    onFailure(Exception("Usuario o contraseña incorrectos"))
+                }
+            }
             .addOnFailureListener { onFailure(it) }
     }
 }

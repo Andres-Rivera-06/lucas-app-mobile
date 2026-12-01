@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -33,32 +34,36 @@ import androidx.navigation.compose.rememberNavController
 import com.example.lucas.domain.model.Transfer
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Send
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.lucas.presentation.login.LoginViewModel
+import com.example.lucas.ui.theme.primary
 
 @Composable
 fun ShowHome(
     navController: NavController,
-    accountBalance: String,
-    transfers: List<Transfer>,
-    currentAccountId: String,
-    currentAccountName: String,
+    viewModel: HomeViewModel = viewModel()
 ) {
+
+    val user = viewModel.user
+    val account = viewModel.account
+    val lastTransfers = viewModel.lastTransfers
+
 
     Column(
         modifier = Modifier.padding(8.dp),
         verticalArrangement = Arrangement.spacedBy(32.dp)
-
     ) {
         Text(
-            text = "Hola $currentAccountName",
+            text = "Hola ${user?.name}",
             fontSize = 28.sp,
             modifier = Modifier
-                .padding(top = 16.dp)
-
+                .padding(top = 32.dp)
         )
 
-        CardBalance(accountBalance)
+        CardBalance(account?.balance)
 
         Column(
 
@@ -66,8 +71,8 @@ fun ShowHome(
             Text("Movimientos recientes", fontSize = 28.sp)
 
             Column(Modifier.padding(16.dp)) {
-                transfers.forEach { t ->
-                    RowTransfer(t, currentAccountId = currentAccountId)
+                lastTransfers.forEach { t ->
+                    RowTransfer(t, account?.id)
                 }
             }
         }
@@ -77,21 +82,21 @@ fun ShowHome(
 
 @Composable
 fun CardBalance(
-    balance: String
+    balance: Long?
 ) {
-    var showBalance by remember { mutableStateOf(false) }
+    var showBalance by remember { mutableStateOf(true) }
 
     Box(
         Modifier
             .fillMaxWidth()
             .height(170.dp)
             .clip(RoundedCornerShape(24.dp))
-            .background(Color(0xFF1F3B6B))
+            .background(primary)
     ) {
         Column(Modifier.padding(24.dp)) {
             Text("Saldo disponible", color = Color.White.copy(0.8f), fontSize = 13.sp)
             Text(
-                if (showBalance) "$ ••••••" else "$ $balance",
+                if (showBalance) "$ ${balance.toString()}" else "$ ••••••",
                 color = Color.White, fontSize = 40.sp, fontWeight = FontWeight.Bold
             )
             Spacer(Modifier.height(12.dp))
@@ -101,16 +106,15 @@ fun CardBalance(
                 colors = ButtonDefaults.buttonColors(containerColor = Color.White.copy(0.15f))
             ) {
                 Spacer(Modifier.width(8.dp))
-                Text(if (showBalance) "Mostrar saldo" else "Ocultar saldo")
+                Text(if (showBalance) "Ocultar saldo" else "Mostrar saldo")
             }
         }
     }
 }
 
 @Composable
-fun RowTransfer(transfer: Transfer, currentAccountId: String) {
+fun RowTransfer(transfer: Transfer, currentAccountId: String?) {
     val isSend = transfer.sourceAccountId == currentAccountId
-
 
     Row(
         Modifier
@@ -129,12 +133,15 @@ fun RowTransfer(transfer: Transfer, currentAccountId: String) {
             Icon(
                 imageVector = Icons.AutoMirrored.Rounded.Send,
                 modifier = Modifier.rotate(if (isSend) 270f else 90f),
-                contentDescription = if (isSend) "Enviado a " else "Recibido"
+                contentDescription = if (isSend) "Enviado" else "Recibido"
             )
         }
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
-            Text(if (isSend) "Enviado a ${transfer.counterPartName}" else "Recibido desde ${transfer.counterPartName}")
+            Text(
+                text = if (isSend) "Enviado a ${transfer.destinationName}" else "Recibido de ${transfer.sourceName}",
+                fontWeight = FontWeight.SemiBold
+            )
         }
         Text(
             text = "$ " + transfer.amount,
@@ -147,16 +154,7 @@ fun RowTransfer(transfer: Transfer, currentAccountId: String) {
 @Composable
 fun TestView() {
     val navController = rememberNavController()
-    val miCuenta = "cuenta-1"
-    val transfers = listOf(
-        Transfer("t1", miCuenta, "cuenta-2", "Andrés", "50.000", "Hoy"),
-        Transfer("t2", "cuenta-2", miCuenta, "Sofía", "120.000", "Ayer")
-    )
     ShowHome(
-        accountBalance = "159753",
         navController = navController,
-        currentAccountName = "Andres",
-        currentAccountId = miCuenta,
-        transfers = transfers
     )
 }
