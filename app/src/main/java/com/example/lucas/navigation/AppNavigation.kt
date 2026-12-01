@@ -1,10 +1,9 @@
-package com.example.lucas
+package com.example.lucas.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.example.lucas.domain.model.Transfer
 import com.example.lucas.presentation.home.ShowHome
 import com.example.lucas.presentation.login.ShowLogin
 
@@ -26,14 +25,7 @@ fun AppNavigation() {
             )
         }
 
-        composable("home/{userId}") { backStackEntry ->
-            val userId = backStackEntry.arguments?.getString("userId") ?: ""
-
-            val transfers = listOf(
-                Transfer("t1", userId, "cuenta-2", "50.000", "Hoy"),
-                Transfer("t2", "cuenta-2", userId, "120.000", "Ayer")
-            )
-
+        composable("home/{userId}") {
             ShowHome(
                 navController = navController,
             )
