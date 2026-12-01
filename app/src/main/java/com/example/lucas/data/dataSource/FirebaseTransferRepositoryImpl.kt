@@ -37,4 +37,27 @@ class FirebaseTransferRepositoryImpl(
             }
             .addOnFailureListener { onFailure(it) }
     }
+
+    override fun getAllTransferAccount(
+        accountId: String,
+        onSuccess: (List<Transfer>?) -> Unit,
+        onFailure: (Exception) -> Unit
+    ) {
+        transfersCollection
+            .where(
+                Filter.or(
+                    Filter.equalTo("sourceAccountId", accountId),
+                    Filter.equalTo("destinationAccountId", accountId)
+                )
+            )
+            .orderBy("createdAt", Query.Direction.DESCENDING)
+            .get()
+            .addOnSuccessListener { result ->
+                val transfers = result.documents.mapNotNull { doc ->
+                    doc.toObject(Transfer::class.java)?.copy(id = doc.id)
+                }
+                onSuccess(transfers)
+            }
+            .addOnFailureListener { onFailure(it) }
+    }
 }

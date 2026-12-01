@@ -35,6 +35,7 @@ import com.example.lucas.domain.model.Transfer
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Send
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.TextButton
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -69,6 +70,10 @@ fun ShowHome(
 
         ) {
             Text("Movimientos recientes", fontSize = 28.sp)
+
+            TextButton(onClick = { navController.navigate("transfers/${account!!.id}")}) {
+                Text("Ver todos")
+            }
 
             Column(Modifier.padding(16.dp)) {
                 lastTransfers.forEach { t ->

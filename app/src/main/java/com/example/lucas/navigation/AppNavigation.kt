@@ -6,6 +6,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.lucas.presentation.home.ShowHome
 import com.example.lucas.presentation.login.ShowLogin
+import com.example.lucas.presentation.transfers.ShowTransfers
 
 @Composable
 fun AppNavigation() {
@@ -28,6 +29,12 @@ fun AppNavigation() {
         composable("home/{userId}") {
             ShowHome(
                 navController = navController,
+            )
+        }
+
+        composable("transfers/{accountId}"){
+            ShowTransfers(
+                navController = navController
             )
         }
     }
