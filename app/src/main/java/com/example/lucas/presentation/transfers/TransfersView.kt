@@ -4,11 +4,16 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -41,8 +46,28 @@ fun ShowTransfers(
                 .padding(24.dp)
                 .padding(top = 32.dp)
         ) {
-            Text("LUCAS", color = Color.White.copy(0.8f), fontSize = 13.sp)
-            Text("Tus movimientos", color = Color.White, fontSize = 28.sp, fontWeight = FontWeight.Bold)
+            IconButton(
+                onClick = {
+                    if (navController.previousBackStackEntry != null) {
+                        navController.popBackStack()
+                    }
+                },
+                modifier = Modifier.offset(x = (-12).dp)
+            ) {
+                Icon(
+                    Icons.AutoMirrored.Rounded.ArrowBack,
+                    contentDescription = "Atrás",
+                    tint = Color.White
+                )
+            }
+            Text("LUCAS",
+                color = Color.White.copy(0.8f), fontSize = 13.sp)
+            Text(
+                "Tus movimientos",
+                color = Color.White,
+                fontSize = 28.sp,
+                fontWeight = FontWeight.Bold
+            )
         }
 
 

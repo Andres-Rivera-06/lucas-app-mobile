@@ -6,6 +6,9 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.lucas.presentation.home.ShowHome
 import com.example.lucas.presentation.login.ShowLogin
+import com.example.lucas.presentation.profile.ShowProfile
+import com.example.lucas.presentation.register.ShowRegister
+import com.example.lucas.presentation.transfer.ShowTransfer
 import com.example.lucas.presentation.transfers.ShowTransfers
 
 @Composable
@@ -22,7 +25,19 @@ fun AppNavigation() {
                     navController.navigate("home/$userId") {
                         popUpTo("login") { inclusive = true }
                     }
-                }
+                },
+                onRegisterClick = { navController.navigate("register") }
+            )
+        }
+
+        composable("register") {
+            ShowRegister(
+                onRegisterSuccess = { userId ->
+                    navController.navigate("home/$userId") {
+                        popUpTo("login") { inclusive = true }
+                    }
+                },
+                onBackToLogin = { navController.popBackStack() }
             )
         }
 
@@ -32,10 +47,24 @@ fun AppNavigation() {
             )
         }
 
-        composable("transfers/{accountId}"){
+        composable("transfers/{accountId}") {
             ShowTransfers(
                 navController = navController
             )
         }
+
+        composable("profile/{userId}") {
+            ShowProfile(
+                navController = navController
+            )
+        }
+
+        composable("transfer/{userId}") {
+            ShowTransfer(
+                navController = navController
+            )
+        }
+
+
     }
 }

@@ -41,6 +41,10 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.lucas.presentation.login.LoginViewModel
 import com.example.lucas.ui.theme.primary
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.material.icons.outlined.Badge
+import androidx.compose.ui.graphics.vector.ImageVector
 
 @Composable
 fun ShowHome(
@@ -69,6 +73,25 @@ fun ShowHome(
         Column(
 
         ) {
+
+            Row(
+                Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                QuickActionButton(
+                    label = "Transferir",
+                    icon = Icons.AutoMirrored.Rounded.Send,
+                    onClick = { navController.navigate("transfer/${viewModel.userId}") },
+                    modifier = Modifier.weight(1f)
+                )
+                QuickActionButton(
+                    label = "Mi perfil",
+                    icon = Icons.Outlined.Badge,
+                    onClick = { navController.navigate("profile/${viewModel.userId}") },
+                    modifier = Modifier.weight(1f)
+                )
+            }
+
             Text("Movimientos recientes", fontSize = 28.sp)
 
             TextButton(onClick = { navController.navigate("transfers/${account!!.id}")}) {
@@ -84,6 +107,36 @@ fun ShowHome(
     }
 }
 
+@Composable
+fun QuickActionButton(
+    label: String,
+    icon: ImageVector,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Column(
+        modifier = modifier
+            .aspectRatio(1f)
+            .clip(RoundedCornerShape(20.dp))
+            .background(Color(0xFFF1F4F9))
+            .clickable(onClick = onClick)
+            .padding(12.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        Box(
+            Modifier
+                .size(44.dp)
+                .clip(RoundedCornerShape(12.dp))
+                .background(Color.White),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(icon, contentDescription = null)
+        }
+        Spacer(Modifier.height(8.dp))
+        Text(label, fontSize = 14.sp, fontWeight = FontWeight.Medium)
+    }
+}
 
 @Composable
 fun CardBalance(
@@ -146,6 +199,10 @@ fun RowTransfer(transfer: Transfer, currentAccountId: String?) {
             Text(
                 text = if (isSend) "Enviado a ${transfer.destinationName}" else "Recibido de ${transfer.sourceName}",
                 fontWeight = FontWeight.SemiBold
+            )
+            Text(
+                text =  transfer.description,
+                fontWeight = FontWeight.Bold, fontSize = 16.sp,
             )
         }
         Text(

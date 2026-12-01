@@ -27,6 +27,7 @@ import com.example.lucas.ui.theme.primary
 @Composable
 fun ShowLogin(
     onLoginSuccess: (String) -> Unit,
+    onRegisterClick: () -> Unit,
     viewModel: LoginViewModel = viewModel()
 ) {
     var showPassword by remember { mutableStateOf(false) }
@@ -116,7 +117,9 @@ fun ShowLogin(
                 "¿Es tu primera vez? Crea tu cuenta",
                 fontSize = 13.sp,
                 color = Color.Gray,
-                modifier = Modifier.align(Alignment.CenterHorizontally)
+                modifier = Modifier
+                    .align(Alignment.CenterHorizontally)
+                    .clickable { onRegisterClick() }
             )
         }
     }
@@ -127,5 +130,6 @@ fun ShowLogin(
 fun TestView() {
     ShowLogin(
         onLoginSuccess = {},
+        onRegisterClick = {},
     )
 }

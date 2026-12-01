@@ -7,10 +7,10 @@ import com.example.lucas.domain.model.Account
 import com.example.lucas.domain.repository.AccountRepository
 
 class FirebaseAccountRepositoryImpl(
-    private val firestore: FirebaseFirestore = Firebase.firestore
+    val firestore: FirebaseFirestore = Firebase.firestore
 ) : AccountRepository {
 
-    private val accountsCollection = firestore.collection("ACCOUNTS")
+    val accountsCollection = firestore.collection("ACCOUNTS")
 
     override fun getAccountByUserId(
         userId: String,
@@ -19,6 +19,23 @@ class FirebaseAccountRepositoryImpl(
     ) {
         accountsCollection
             .whereEqualTo("userId", userId)
+            .limit(1)
+            .get()
+            .addOnSuccessListener { result ->
+                val doc = result.documents.firstOrNull()
+                val account = doc?.toObject(Account::class.java)?.copy(id = doc.id)
+                onSuccess(account)
+            }
+            .addOnFailureListener { onFailure(it) }
+    }
+
+    override fun getAccountByNumber(
+        accountNumber: String,
+        onSuccess: (Account?) -> Unit,
+        onFailure: (Exception) -> Unit
+    ) {
+        accountsCollection
+            .whereEqualTo("accountNumber", accountNumber)
             .limit(1)
             .get()
             .addOnSuccessListener { result ->

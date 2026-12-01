@@ -15,7 +15,7 @@ class LoginUserCase (
         onFailure: (Exception) -> Unit
     ) {
         if (id.isBlank() || password.isBlank()) {
-            onFailure(Exception("Nombre y contraseña obligatorios"))
+            onFailure(Exception("Documento y contraseña obligatorios"))
             return
         }
         repository.loginUser(id.trim(), password, onSuccess, onFailure)

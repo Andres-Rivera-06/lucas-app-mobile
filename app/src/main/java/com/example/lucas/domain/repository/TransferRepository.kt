@@ -7,4 +7,6 @@ interface TransferRepository {
 
     fun getLastTransfersAccount(accountId: String, onSuccess: (List<Transfer>?) -> Unit, onFailure: (Exception) -> Unit)
     fun getAllTransferAccount(accountId: String, onSuccess: (List<Transfer>?) -> Unit, onFailure: (Exception) -> Unit)
+    fun createTransfer(transfer: Transfer, onSuccess: (Transfer) -> Unit, onFailure: (Exception) -> Unit)
+
 }
