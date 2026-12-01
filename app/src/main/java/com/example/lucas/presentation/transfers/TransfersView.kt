@@ -1,13 +1,9 @@
 package com.example.lucas.presentation.transfers
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -60,18 +56,5 @@ fun ShowTransfers(
                 }
             }
         }
-    }
-}
-
-@Composable
-fun TotalCard(label: String, amount: String, modifier: Modifier = Modifier) {
-    Column(
-        modifier
-            .clip(RoundedCornerShape(16.dp))
-            .background(Color.White.copy(alpha = 0.12f))
-            .padding(16.dp)
-    ) {
-        Text(label, color = Color.White.copy(0.8f), fontSize = 13.sp)
-        Text(amount, color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold)
     }
 }
